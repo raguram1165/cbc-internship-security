@@ -1,10 +1,10 @@
 # Day 2: Networks: IP, ports, services
 
-What I built: ...
+What I built: A Python TCP port scanner (port_scan.py) that checks 9 common ports on 127.0.0.1 after starting a temporary HTTP server on port 8000.
 
-What it printed: ...
+What it printed: Checked 9 common ports on 127.0.0.1, with OPEN 8000 http-alt and OPEN 8080 http-proxy.
 
-What I learned: ...
+What I learned: Port 8000 was open because the script started a temporary web server there, and port 8080 was open because Colab runs an internal proxy; nmap -sV also showed port 2222 (OpenSSH 9.6p1), which wasn't in my 9-port COMMON dictionary.
 
 ![output](output_day2.png)
 
