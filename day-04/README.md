@@ -1,10 +1,10 @@
 # Day 4: Passwords and hashing
 
-What I built: ...
+What I built: `hash_password` and `check_password` in `day-04/passwords.py` using PBKDF2-HMAC-SHA256 (200,000 iterations), a random 16-byte salt, and constant-time comparison via `hmac.compare_digest()`.
 
-What it printed: ...
+What it printed: Stored value length: 97 characters; Same password, different stored value: True; Right password: True; Wrong password: False; Plain sha256 of 'password' (never store like this): 5e884898da280471.
 
-What I learned: ...
+What I learned: Never store plain passwords or fast unsalted hashes like plain SHA-256. The same password produces two different stored values because `os.urandom(16)` generates a fresh random salt on every call, blocking rainbow tables and hiding duplicate passwords, while PBKDF2 slows brute-force guesses and `hmac.compare_digest()` prevents timing attacks.
 
 ![output](output_day4.png)
 
