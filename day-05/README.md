@@ -1,10 +1,10 @@
 # Day 5: File integrity checker
 
-What I built: ...
+What I built: A Python file integrity monitor that snapshots SHA-256 hashes into baseline.json and detects changed, new, and deleted files.
 
-What it printed: ...
+What it printed: Baseline saved for 3 files, followed by CHANGED config.txt, DELETED old.txt, and NEW backdoor.sh.
 
-What I learned: ...
+What I learned: Cryptographic hashes detect tampering even small edits; re-running comparison after my own edit confirmed live drift detection.
 
 ![output](output_day5.png)
 
