@@ -1,10 +1,10 @@
 # Day 6: OWASP Top 10 and your lab
 
-What I built: ...
+What I built: A Python script (`day-06/owasp_map.py`) that uses Flask's `test_client()` to safely visit all 5 routes of `practice-app/app.py` and map each endpoint to its corresponding OWASP Top 10 (2021) security risk.
 
-What it printed: ...
+What it printed: All 5 routes returned status `200` and mapped to their target risks (`/login` → A03 Injection & A07 Auth Failures, `/search?q=pen` → A03 Reflected XSS, `/comments` → A03 Stored XSS, `/admin` → A01 Broken Access Control, `/` → A05 Security Misconfiguration), plus code-level notes on A02 Cryptographic Failures (plain passwords) and a hardcoded secret key in `app.py`.
 
-What I learned: ...
+What I learned: How to map an application's attack surface to the OWASP Top 10 (2021) before testing—including spotting both route-level risks (injection, access control, missing headers/debug mode) and code-level issues (plain-text passwords and hardcoded secrets). I also learned to always test safely inside a local lab (`http://127.0.0.1:5000` or Docker labs like OWASP Juice Shop) and never target sites I do not own.
 
 ![output](output_day6.png)
 
