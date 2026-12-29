@@ -1,10 +1,10 @@
 # Day 7: SQL injection and the fix
 
-What I built: ...
+What I built: Tested a SQLite login check vulnerable to SQL injection (`login_bad`) and replaced it with a parameterised query (`login_good`) in `day-07/sqli.py`.
 
-What it printed: ...
+What it printed: Normal login succeeded on both versions, `admin' --` bypassed authentication in `login_bad` as `('admin',)`, and the same attack returned `None` in `login_good`.
 
-What I learned: ...
+What I learned: String interpolation (`f"..."`) lets user input alter SQL structure—`admin' --` closes the `name` string literal and comments out `AND password = '...'` so the database only checks `name = 'admin'`. Parameterised queries (`?`) bind input strictly as data, and keeping the last line as `![output](output_day7.png)` embeds the screenshot in [day-07](https://github.com/raguram1165/cbc-internship-security/tree/main/day-07).
 
 ![output](output_day7.png)
 
