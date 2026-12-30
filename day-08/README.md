@@ -1,10 +1,10 @@
 # Day 8: XSS and output escaping
 
-What I built: ...
+What I built: A Python script (`day-08/xss.py`) that demonstrates stored/reflected XSS in unsafe HTML vs. escaping output with `html.escape()`.
 
-What it printed: ...
+What it printed: Unsafe HTML contained `<script>alert("hacked")</script>` (`True`), Safe HTML escaped it to `&lt;script&gt;alert(&quot;hacked&quot;)&lt;/script&gt;` (`False`), and recommended `Content-Security-Policy: default-src 'self'`.
 
-What I learned: ...
+What I learned: Escaping `<` to `&lt;` on output prevents browsers from executing injected scripts as code, and a `Content-Security-Policy` header adds defense-in-depth; on `/comments` in the practice app, unescaped input can execute scripts in visitors' browsers.
 
 ![output](output_day8.png)
 
