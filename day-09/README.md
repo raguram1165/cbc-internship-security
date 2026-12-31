@@ -1,10 +1,10 @@
 # Day 9: Log analysis: spot a brute force
 
-What I built: ...
+What I built: A Python script (`day-09/bruteforce.py`) that parses `data/auth.log` using regular expressions and `collections.Counter` to count failed and successful password logins per IP address and flag potential brute-force attacks (5 or more failures and more failures than successful logins).
 
-What it printed: ...
+What it printed: A summary of 80 log lines (25 failed logins and 55 good logins) followed by a table of IP addresses showing their failed and successful login counts, with an alert (`<-- ALERT: possible brute force`) next to any IP meeting the brute-force criteria.
 
-What I learned: ...
+What I learned: Linux login logs live in `/var/log/auth.log`. Checking only a failure threshold (`LIMIT`) isn't enough because legitimate users can mistype their password a few times; requiring *more failures than good logins* helps reduce false positives by distinguishing attackers (many failures, few or no successes) from normal users. *(Add which IP got flagged when you changed `LIMIT` to 3 here.)*
 
 ![output](output_day9.png)
 
