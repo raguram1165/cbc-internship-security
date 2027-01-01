@@ -1,10 +1,10 @@
 # Day 10: Secrets on GitHub
 
-What I built: ...
+What I built: A mini secret scanner (`day-10/secret_scan.py`) using regex rules to detect hardcoded secrets (AWS access keys, private keys, passwords/API keys in code, and GitHub tokens) across Python files, plus a demo file check
 
-What it printed: ...
+What it printed: Findings on `day-10/demo/settings.py` (such as `Password in code` and `AWS access key` matches) and a reminder to move secrets to `.env`, add `.env` to `.gitignore`, and rotate leaked keys.
 
-What I learned: ...
+What I learned: Bots scan public GitHub repos for leaked credentials within minutes. I added `.env` to `.gitignore`, and to rotate a leaked key you must revoke/disable it in the provider console, generate a replacement key, update `.env`/secret managers, and check logs for unauthorized use (deleting it from the latest commit alone isn't enough).
 
 ![output](output_day10.png)
 
